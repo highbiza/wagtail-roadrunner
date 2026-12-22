@@ -113,6 +113,7 @@ class VideoBlockValue(StructValue):
         video_soup = BeautifulSoup(str(self.get("video")), "html.parser")
         video_soup.div["class"] = "embed-wrapper"
         video_soup.div.iframe["width"] = "100%"
+        video_soup.div.iframe["referrerpolicy"] = "strict-origin-when-cross-origin"
         del video_soup.div.iframe["height"]
         if self.get("lazy"):
             video_soup.div.iframe["data-src"] = video_soup.div.iframe["src"]
